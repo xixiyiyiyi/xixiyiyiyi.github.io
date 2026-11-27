@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111923">
+  <meta name="description" content="VERS — 一个可以探索、连接并形成市场实验的法语信号场。">
+  <title>VERS — Signal field</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111923%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23ff7657%27/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://xixiyiyiyi.github.io/vers/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VERS — French market signal field">
+  <meta property="og:description" content="Explore 300 French App Store reviews, connect qualitative signals, and build a falsifiable market experiment.">
+  <meta property="og:url" content="https://xixiyiyiyi.github.io/vers/">
+  <meta property="og:image" content="https://xixiyiyiyi.github.io/vers/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="field" aria-label="可拖动的法语用户信号场"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="VERS 首页">VERS<span>°</span></a>
+    <div class="coordinates"><span>48.8566° N</span><span>2.3522° E</span></div>
+    <div class="paris-time"><i aria-hidden="true"></i><span id="paris-time">PARIS —:—</span></div>
+  </header>
+
+  <main id="experience">
+    <section id="field-view" aria-label="市场信号探索">
+      <div class="field-caption">
+        <span>CHAMP 001</span>
+        <span>FRANCE · CRÉATION VIDÉO</span>
+        <span>28.07 — 14.11.2026</span>
+      </div>
+
+      <div class="field-tools">
+        <button id="profile-open" class="icon-command" type="button" aria-label="查看三百条研究样本剖面"><span>◫</span> 样本剖面 <b>300</b></button>
+        <button id="search-open" class="icon-command" type="button" aria-label="检索信号"><span>⌕</span> 检索 <kbd>⌘ K</kbd></button>
+        <button id="field-reset" class="icon-command" type="button" aria-label="复位信号场">复位视野</button>
+      </div>
+
+      <div class="field-lenses" role="group" aria-label="信号排列方式">
+        <button type="button" data-lens="field" class="is-active" aria-pressed="true"><i>01</i> 主题场</button>
+        <button type="button" data-lens="time" aria-pressed="false"><i>02</i> 时间</button>
+        <button type="button" data-lens="rating" aria-pressed="false"><i>03</i> 评分</button>
+      </div>
+      <p id="lens-note" class="lens-note">主题位置用于阅读，不表示统计距离。</p>
+
+      <article id="quote-panel" class="quote-panel" aria-live="polite">
+        <div class="quote-topline">
+          <span id="quote-category">PRIX / EXPORT</span>
+          <span class="quote-tools"><button id="quote-listen" type="button" aria-label="用法语朗读当前原声">ÉCOUTER <i>▶</i></button><span id="quote-index">01 — 16</span></span>
+        </div>
+        <div class="quote-mask">
+          <blockquote id="quote-fr"></blockquote>
+        </div>
+        <p id="quote-zh" class="quote-zh"></p>
+        <div class="quote-footer">
+          <div class="quote-meta"><span id="quote-rating"></span><span id="quote-date"></span><span id="quote-id"></span></div>
+          <button id="signal-toggle" class="signal-toggle" type="button"><span>连接这个信号</span><b>＋</b></button>
+        </div>
+      </article>
+
+      <div class="field-instruction"><span class="desktop-hint">拖动以移动 · 滚轮缩放 · 点击信号阅读</span><span class="mobile-hint">拖动探索 · 点按信号</span></div>
+
+      <div class="field-ledger">
+        <span><b>16</b> 条原声</span>
+        <span><b>300</b> 条研究样本</span>
+        <span>APPLE APP STORE · FR</span>
+      </div>
+
+      <div class="route-dock" aria-label="已连接的信号">
+        <div class="route-slots" id="route-slots">
+          <button class="route-slot" data-slot="0" type="button" aria-label="信号位置一">01</button>
+          <button class="route-slot" data-slot="1" type="button" aria-label="信号位置二">02</button>
+          <button class="route-slot" data-slot="2" type="button" aria-label="信号位置三">03</button>
+        </div>
+        <button id="route-build" class="route-build" type="button" disabled><span>选择三个信号</span><i>↗</i></button>
+      </div>
+    </section>
+
+    <section id="route-view" class="route-view" aria-label="市场实验路径" hidden>
+      <div class="route-heading">
+        <span id="route-code">ROUTE — 001</span>
+        <h1 id="route-title"></h1>
+        <p id="route-hypothesis"></p>
+      </div>
+
+      <div class="route-grid">
+        <div id="route-evidence" class="route-evidence"></div>
+        <aside class="experiment-card">
+          <div class="experiment-top"><span>EXPÉRIENCE</span><span>未执行</span></div>
+          <h2 id="experiment-title"></h2>
+          <p id="experiment-description"></p>
+          <dl class="experiment-facts">
+            <div><dt>窗口</dt><dd>07 天</dd></div>
+            <div><dt>预算</dt><dd>00 €</dd></div>
+            <div><dt>样本</dt><dd>05 人</dd></div>
+          </dl>
+          <div class="experiment-step"><span>01</span><p id="experiment-action"></p></div>
+          <div class="experiment-step"><span>02</span><p id="experiment-measure"></p></div>
+          <div class="experiment-stop"><span>停止条件</span><p id="experiment-stop"></p></div>
+          <p class="experiment-note">这是一条可被推翻的路径，不是研究结论。</p>
+        </aside>
+      </div>
+
+      <div class="route-actions">
+        <button id="route-back" type="button">← 返回信号场</button>
+        <div><button id="route-copy" type="button">复制路径</button><button id="route-download" type="button">下载 .txt</button></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="search-dialog" class="search-dialog">
+    <form method="dialog" class="search-shell">
+      <label for="signal-search">在法语原声与中文导读中检索</label>
+      <div class="search-input-row"><span>⌕</span><input id="signal-search" type="search" autocomplete="off" placeholder=" prix / 付费 / export / bug…"><button value="cancel" aria-label="关闭检索">×</button></div>
+      <div id="search-results" class="search-results"></div>
+    </form>
+  </dialog>
+
+
+  <dialog id="profile-dialog" class="profile-dialog">
+    <div class="profile-shell">
+      <div class="profile-top"><span>ÉCHANTILLON — 300</span><button id="profile-close" type="button" aria-label="关闭样本剖面">×</button></div>
+      <div class="profile-heading"><h2>样本与边界。</h2><p>Apple App Store France 公开 RSS，按最近评论抓取。研究窗口为 2026-07-28 至 2026-11-14；快照于 2026-11-15 固化。</p></div>
+      <div class="profile-summary"><div><b>300</b><span>窗口内样本</span></div><div><b>2.99</b><span>样本平均评分 / 5</span></div><div><b>16</b><span>进入信号场的原声</span></div></div>
+      <section class="rating-profile" aria-labelledby="rating-profile-title"><div class="profile-section-title"><h3 id="rating-profile-title">评分分布</h3><span>n = 300 · 100%</span></div><div id="rating-bars"></div></section>
+      <section class="keyword-profile" aria-labelledby="keyword-profile-title"><div class="profile-section-title"><h3 id="keyword-profile-title">关键词信号</h3><span>可重叠 · 非互斥分类</span></div><div class="keyword-grid"><div><b>124</b><span>付费 / 价格 / 订阅</span></div><div><b>38</b><span>导出 / 保存 / 画质</span></div><div><b>34</b><span>故障 / 卡顿 / 崩溃</span></div></div><p>关键词用于定位材料，不等于问题发生率，也不能外推至全体法国用户。</p></section>
+      <div class="profile-selection"><span>SELECTION / 16</span><p>这 16 条因为能组成问题与反例而进入信号场，并不因为它们占多数。切换「评分」只查看这 16 条展示原声的分布。</p></div>
+      <a class="profile-source" href="https://apps.apple.com/fr/app/capcut-%C3%A9diteur-vid%C3%A9o-photo/id1500855883" target="_blank" rel="noreferrer">核查公开来源 <span>↗</span></a>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="signature" aria-hidden="true">D.S. — MMXXVI</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
