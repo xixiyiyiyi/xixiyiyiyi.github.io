@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>董盛超 · 作品集 2027</title>
+<meta name="description" content="两份独立作品：avant l’export（法语短视频交付前检查）与 VERS（法语市场信号场）。都建立在同一批 300 条法国区 App Store 评论上。">
+<meta name="theme-color" content="#111A25">
+<meta property="og:type" content="website">
+<meta property="og:title" content="董盛超 · 作品集 2027">
+<meta property="og:description" content="avant l’export：法语短视频交付前检查。VERS：300 条法语评论组成的信号场。">
+<meta property="og:url" content="https://xixiyiyiyi.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131A22'/%3E%3Ctext x='16' y='21.5' font-family='-apple-system,Helvetica,Arial' font-size='12.5' font-weight='600' fill='%23EFE7D6' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#EFEDE7;
+    --paper-ink:#12171B;
+    --paper-rule:rgba(18,23,27,.16);
+    --blue:#1B4DF0;
+    --night:#111A25;
+    --night-ink:#EFE7D6;
+    --night-rule:rgba(239,231,214,.18);
+    --coral:#FF7657;
+    --sans:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --pad:clamp(20px,3.4vw,44px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--night);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  main{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    min-height:100svh;
+    gap:1px;
+    background:rgba(0,0,0,.35);
+  }
+  .panel{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:100svh;
+    padding:var(--pad) var(--pad) calc(var(--pad) - 4px);
+    text-decoration:none;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .panel::before{
+    content:"";
+    position:absolute;inset:0;z-index:-1;
+    transition:background-color .45s ease;
+  }
+  .avant{--ink:var(--paper-ink);--rule:var(--paper-rule);--accent:var(--blue);background:var(--paper)}
+  .vers{--ink:var(--night-ink);--rule:var(--night-rule);--accent:var(--coral);background:var(--night)}
+  .avant::before{background:var(--paper)}
+  .vers::before{background:var(--night)}
+  .panel:hover::before{background-color:rgba(27,77,240,.045)}
+  .vers:hover::before{background-color:rgba(255,118,87,.05)}
+  .panel:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+
+  .head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding-bottom:12px;border-bottom:1px solid var(--rule);
+    color:var(--ink);
+  }
+  .id{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.02em}
+  .mark{
+    display:grid;place-items:center;width:26px;height:26px;
+    background:var(--ink);color:var(--panel-bg,#EFEDE7);
+    font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:3px;
+    flex:none;
+  }
+  .avant .mark{color:var(--paper);background:var(--paper-ink)}
+  .vers .mark{color:var(--night);background:var(--night-ink)}
+  .id span.muted{opacity:.62}
+  .index{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.66;white-space:nowrap}
+
+  .body{
+    flex:1 1 auto;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(24px,5vh,56px) 0;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 18px;
+  }
+  h2{
+    margin:0;
+    font-size:clamp(38px,4.6vw,68px);
+    line-height:1;
+    font-weight:600;
+    letter-spacing:-.025em;
+    color:var(--ink);
+  }
+  .vers h2{
+    font-family:var(--serif);
+    font-weight:400;
+    letter-spacing:.06em;
+    font-size:clamp(46px,5.6vw,82px);
+  }
+  .lede{
+    margin:clamp(18px,2.4vh,26px) 0 0;
+    max-width:23em;
+    font-size:clamp(14.5px,1.08vw,16.5px);
+    line-height:1.85;
+    color:var(--ink);
+    opacity:.84;
+    font-weight:400;
+  }
+  .facts{
+    margin:clamp(20px,2.6vh,28px) 0 0;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    opacity:.55;
+  }
+  .facts span+span::before{content:" · ";opacity:.6}
+
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin-top:clamp(32px,7vh,64px);
+    padding-top:12px;border-top:1px solid var(--rule);
+    font-size:13px;color:var(--ink);
+  }
+  .go{display:inline-flex;align-items:center;gap:9px;font-weight:500}
+  .go i{
+    font-style:normal;font-size:15px;line-height:1;color:var(--accent);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .panel:hover .go i,.panel:focus-visible .go i{transform:translate(3px,-3px)}
+  .path{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.45}
+
+  /* motif — same box in both panels, different content, so the two worlds share a grid */
+  .motif{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 44px);width:min(34%,264px);pointer-events:none}
+  @media (max-width:1100px){.motif{display:none}}
+  .motif svg{display:block;width:100%;height:auto;overflow:visible}
+
+  @media (max-width:820px){
+    main{grid-template-columns:minmax(0,1fr)}
+    .panel{min-height:62svh;padding:calc(var(--pad) - 4px) var(--pad)}
+    .body{margin-top:22px}
+    .lede{margin-top:14px;font-size:14.5px;line-height:1.75}
+    h2{font-size:clamp(30px,7.6vw,40px)}
+    .vers h2{font-size:clamp(36px,9vw,46px)}
+    .foot{margin-top:24px}
+    .path{display:none}
+    .id .muted{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <a class="panel avant" href="/avant-export/" aria-label="打开作品一：avant l’export，法语短视频交付前检查">
+    <div class="head">
+      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
+      <div class="index">01 / OUTIL</div>
+    </div>
+
+    <div class="body">
+      <p class="kicker">法语短视频 · 交付检查</p>
+      <h2>avant l’export</h2>
+      <p class="lede">画幅、响度、字幕安全区逐项过一遍，修完阻塞项，生成一张能直接转交客户的法语回执。</p>
+      <p class="facts"><span>300 条法国区评论</span><span>4 款同类产品对照</span><span>2026</span></p>
+    </div>
+
+    <div class="motif" aria-hidden="true">
+      <svg viewBox="0 0 264 132" fill="none">
+        <g stroke="#12171B" stroke-opacity=".22">
+          <line x1="0" y1="0.5" x2="264" y2="0.5"/>
+          <line x1="0" y1="32.5" x2="264" y2="32.5"/>
+          <line x1="0" y1="64.5" x2="264" y2="64.5"/>
+          <line x1="0" y1="96.5" x2="264" y2="96.5"/>
+          <line x1="0" y1="131.5" x2="264" y2="131.5"/>
+        </g>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing=".08em" fill="#12171B" fill-opacity=".5">
+          <text x="0" y="12">FORMAT</text><text x="74" y="12" fill-opacity=".75">1920 × 1080</text>
+          <text x="0" y="44">SOUS-TITRES</text><text x="74" y="44" fill-opacity=".75">safe area</text>
+          <text x="0" y="76">CADENCE</text><text x="74" y="76" fill-opacity=".75">25 fps</text>
+          <text x="0" y="108">AUDIO</text><text x="74" y="108" fill-opacity=".75">−14 LUFS</text>
+        </g>
+        <g fill="#12171B" fill-opacity=".72">
+          <rect x="252" y="6" width="12" height="12" rx="1.5"/>
+          <rect x="252" y="38" width="12" height="12" rx="1.5"/>
+          <rect x="252" y="70" width="12" height="12" rx="1.5"/>
+          <rect x="252" y="102" width="12" height="12" rx="1.5" fill-opacity=".2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="foot">
+      <span class="go">打开作品 <i>↗</i></span>
+      <span class="path">xixiyiyiyi.github.io/avant-export/</span>
+    </div>
+  </a>
+
+  <a class="panel vers" href="/vers/" aria-label="打开作品二：VERS，法语市场信号场">
+    <div class="head">
+      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
+      <div class="index">02 / TERRAIN</div>
+    </div>
+
+    <div class="body">
+      <p class="kicker">法语市场 · 信号场</p>
+      <h2>VERS</h2>
+      <p class="lede">300 条法语评论铺在一个能拖动的场里，挑三个信号连起来，得到一条可以被推翻的投放实验。</p>
+      <p class="facts"><span>300 条样本</span><span>16 条原声</span><span>2026</span></p>
+    </div>
+
+    <div class="motif" aria-hidden="true">
+      <svg viewBox="0 0 264 132" fill="none">
+        <g stroke="#EFE7D6" stroke-opacity=".22">
+          <path d="M18 96 L74 44 L128 74 L176 34 L240 88"/>
+          <circle cx="18" cy="96" r="15"/>
+          <circle cx="18" cy="96" r="24" stroke-opacity=".12"/>
+        </g>
+        <g fill="#EFE7D6" fill-opacity=".62">
+          <circle cx="74" cy="44" r="3.4"/>
+          <circle cx="128" cy="74" r="3.4"/>
+          <circle cx="176" cy="34" r="3.4"/>
+        </g>
+        <circle cx="240" cy="88" r="3.4" fill="#FF7657"/>
+        <circle cx="18" cy="96" r="6" fill="#FF7657"/>
+        <circle cx="18" cy="96" r="11.5" stroke="#FF7657" stroke-opacity=".5"/>
+        <g fill="#EFE7D6" fill-opacity=".28">
+          <circle cx="46" cy="18" r="1.2"/><circle cx="98" cy="12" r="1.2"/>
+          <circle cx="152" cy="118" r="1.2"/><circle cx="204" cy="58" r="1.2"/>
+          <circle cx="248" cy="24" r="1.2"/><circle cx="64" cy="122" r="1.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="foot">
+      <span class="go">打开作品 <i>↗</i></span>
+      <span class="path">xixiyiyiyi.github.io/vers/</span>
+    </div>
+  </a>
+
+</main>
+</body>
+</html>
