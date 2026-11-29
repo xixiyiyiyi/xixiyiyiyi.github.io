@@ -1,0 +1,2 @@
+# Keep the original SMTP line endings and fixture fingerprint.
+*.eml -text whitespace=cr-at-eol

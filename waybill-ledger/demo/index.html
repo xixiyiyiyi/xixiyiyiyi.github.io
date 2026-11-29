@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f9f8f3">
+<meta name="description" content="航运费用复核工作样例。查看邮件、表格和扫描件中的费用，核对账本旧值和变更依据。">
+<title>Waybill Ledger｜航运账单复核</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="shell mast-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>Waybill <b>Ledger</b></span></a>
+    <div class="mast-links">
+      <a href="#review">复核台</a>
+      <a href="../README.md" data-doc="README.md">源码与运行<span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+<main id="top" class="shell">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">航运账单复核</h1>
+      <p class="deck">合成业务样例 <span aria-hidden="true">/</span> North Quay Logistics</p>
+    </div>
+    <div class="results" aria-label="合成回归评测">
+      <div class="result">
+        <strong id="metric-suite">—</strong><span>回归场景通过</span>
+      </div>
+      <div class="result">
+        <strong id="metric-unsafe">—</strong><span>预期复核行误放行</span>
+      </div>
+      <a href="../docs/harness.md" data-doc="docs/harness.md">合成回归 · 评测方法 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="review" aria-labelledby="case-title">
+    <div class="scenario-bar">
+      <nav id="featured" aria-label="常用案例"></nav>
+      <label class="scenario-pick" for="case-select">
+        <span class="sr-only">选择回放案例</span>
+        <select id="case-select"></select>
+      </label>
+    </div>
+    <div class="case-head">
+      <div>
+        <h2 id="case-title">正在载入案例</h2>
+        <p id="case-description"></p>
+      </div>
+      <button class="download" id="download"><span aria-hidden="true">↓</span> 导出本案 JSON</button>
+    </div>
+    <div class="review-grid">
+      <section class="archive" aria-label="来源文件">
+        <div class="archive-top">
+          <h3><span class="section-icon" aria-hidden="true"></span>原始材料</h3>
+          <div id="source-switcher" aria-label="切换来源文件"></div>
+        </div>
+        <div id="document-view"></div>
+      </section>
+      <section class="decision" aria-label="账单决策">
+        <div id="decision-view"></div>
+        <div id="field-view"></div>
+      </section>
+    </div>
+    <section class="register" aria-labelledby="register-title">
+      <div class="register-head">
+        <div><h3 id="register-title">费用提案</h3><span id="case-count"></span></div>
+        <button id="open-json">查看当前行 JSON <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="register-labels" aria-hidden="true"><span>费用与单据</span><span>账单动作</span><span>金额</span></div>
+      <div id="proposal-list"></div>
+    </section>
+  </section>
+  <footer>
+    <span class="footer-brand">Waybill Ledger</span>
+    <span>合成数据回放 · Python / LangChain</span>
+    <a href="../docs/harness.md" data-doc="docs/harness.md">证据校验与业务规则 <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>
+<dialog id="json-dialog" aria-labelledby="json-title">
+  <form method="dialog">
+    <h2 id="json-title">当前费用行 JSON</h2>
+    <button aria-label="关闭 JSON">×</button>
+  </form>
+  <pre id="json-code" tabindex="0"></pre>
+</dialog>
+<noscript>启用 JavaScript 后可查看本地决策回放。</noscript>
+</body>
+</html>

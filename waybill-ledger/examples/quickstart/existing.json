@@ -1,0 +1,56 @@
+[
+  {
+    "record_id": "existing-dn-9007",
+    "document_info": {
+      "document_type": "Debit Note",
+      "reference_no": "DN-9007",
+      "document_date": "2026-11-12",
+      "bl_no": "BL-NA-701",
+      "booking_no": "BK-9301",
+      "container_no": "NWQU1234567"
+    },
+    "transaction_party": {
+      "issuer": "Tidewater Agency",
+      "recipient": "North Quay Logistics"
+    },
+    "charge_details": {
+      "charge_item": "Handling Charge",
+      "raw_charge_item": "Handling Fee",
+      "amount": 35,
+      "currency": "USD",
+      "payment_term": "PP",
+      "line_no": "1",
+      "internal_cost_center": "OCEAN-OPS"
+    },
+    "financial_attributes": {
+      "accounting_entity": "North Quay Logistics",
+      "posting_type": "AP"
+    },
+    "erp_metadata": {
+      "version": 8,
+      "sample": true
+    }
+  },
+  {
+    "record_id": "existing-ar-440",
+    "document_info": {
+      "document_type": "Invoice",
+      "reference_no": "AR-440",
+      "document_date": "2026-11-12"
+    },
+    "transaction_party": {
+      "issuer": "North Quay Logistics",
+      "recipient": "Orchard Imports"
+    },
+    "charge_details": {
+      "charge_item": "Documentation Fee",
+      "amount": 30,
+      "currency": "USD",
+      "payment_term": "CC"
+    },
+    "financial_attributes": {
+      "accounting_entity": "North Quay Logistics",
+      "posting_type": "AR"
+    }
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Waybill Ledger charge proposals",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["operation", "document_info", "transaction_party", "charge_details", "financial_attributes", "audit_trail"],
+    "properties": {
+      "operation": {"enum": ["CREATE", "UPDATE", "NO_CHANGE", "PENDING_REVIEW"]},
+      "document_info": {
+        "type": "object",
+        "required": ["document_type", "reference_no", "document_date"],
+        "properties": {
+          "document_type": {"type": ["string", "null"]},
+          "reference_no": {"type": ["string", "null"]},
+          "document_date": {"type": ["string", "null"], "format": "date"},
+          "bl_no": {"type": ["string", "null"]},
+          "booking_no": {"type": ["string", "null"]},
+          "container_no": {"type": ["string", "null"]},
+          "credit_reference": {"type": ["string", "null"]},
+          "subtotal": {"type": ["number", "null"]},
+          "tax": {"type": ["number", "null"]},
+          "total": {"type": ["number", "null"]}
+        }
+      },
+      "transaction_party": {
+        "type": "object",
+        "required": ["issuer", "recipient"],
+        "properties": {
+          "issuer": {"type": ["string", "null"]},
+          "recipient": {"type": ["string", "null"]},
+          "payer": {"type": ["string", "null"]},
+          "payee": {"type": ["string", "null"]}
+        }
+      },
+      "charge_details": {
+        "type": "object",
+        "required": ["charge_item", "raw_charge_item", "amount", "currency", "payment_term"],
+        "properties": {
+          "charge_item": {"type": ["string", "null"]},
+          "raw_charge_item": {"type": ["string", "null"]},
+          "amount": {"type": ["number", "null"]},
+          "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+          "payment_term": {"enum": ["PP", "CC", null]},
+          "quantity": {"type": ["number", "null"]},
+          "unit_price": {"type": ["number", "null"]},
+          "line_no": {"type": ["string", "null"]}
+        }
+      },
+      "financial_attributes": {
+        "type": "object",
+        "required": ["accounting_entity", "posting_type"],
+        "properties": {
+          "accounting_entity": {"type": "string"},
+          "posting_type": {"enum": ["AR", "AP", null]},
+          "balance_effect": {"enum": ["INCREASE", "DECREASE", null]}
+        }
+      },
+      "audit_trail": {
+        "type": "object",
+        "required": ["source", "source_sha256", "proposal_id", "evidence", "ai_reasoning", "reasons", "patch"],
+        "properties": {
+          "source": {"type": "string"},
+          "source_sha256": {"type": "string", "pattern": "^([0-9a-f]{64})?$"},
+          "proposal_id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+          "basis_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "engine": {"enum": ["rules", "model"]},
+          "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/claim"}},
+          "ai_reasoning": {"$ref": "#/$defs/strings"},
+          "reasons": {"$ref": "#/$defs/strings"},
+          "patch": {"type": "array", "items": {"$ref": "#/$defs/patch"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "claim": {
+      "type": "object",
+      "required": ["block_id", "location", "raw_value", "quote", "origin", "confidence"],
+      "properties": {
+        "block_id": {"type": "string"},
+        "location": {"type": "string"},
+        "raw_value": {"type": "string"},
+        "quote": {"type": "string"},
+        "origin": {"enum": ["native", "pdf-text", "ocr", "ocr-derived"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "patch": {
+      "type": "object",
+      "required": ["path", "before", "after", "evidence", "authorized_by"],
+      "properties": {
+        "path": {"enum": ["/charge_details/amount", "/charge_details/quantity", "/charge_details/unit_price", "/charge_details/payment_term"]},
+        "before": {"type": ["number", "string", "null"]},
+        "after": {"type": ["number", "string"]},
+        "evidence": {"$ref": "#/$defs/claim"},
+        "authorized_by": {"$ref": "#/$defs/claim"}
+      }
+    }
+  }
+}

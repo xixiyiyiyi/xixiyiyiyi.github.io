@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>董盛超 · 作品集 2027</title>
-<meta name="description" content="两份独立作品：avant l’export（法语短视频交付前检查）与 VERS（法语市场信号场）。都建立在同一批 300 条法国区 App Store 评论上。">
+<meta name="description" content="董盛超的作品集。法语短视频交付检查、法国区用户研究、航运费用复核。">
 <meta name="theme-color" content="#111A25">
 <meta property="og:type" content="website">
 <meta property="og:title" content="董盛超 · 作品集 2027">
-<meta property="og:description" content="avant l’export：法语短视频交付前检查。VERS：300 条法语评论组成的信号场。">
+<meta property="og:description" content="avant l’export：法语短视频交付检查。VERS：法国区用户研究。Waybill Ledger：航运账单复核。">
 <meta property="og:url" content="https://xixiyiyiyi.github.io/">
 <meta property="og:image" content="https://xixiyiyiyi.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
   }
   main{
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-columns:repeat(3,minmax(0,1fr));
     min-height:100svh;
     gap:1px;
     background:rgba(0,0,0,.35);
@@ -67,6 +67,14 @@
   .vers{--ink:var(--night-ink);--rule:var(--night-rule);--accent:var(--coral);background:var(--night)}
   .avant::before{background:var(--paper)}
   .vers::before{background:var(--night)}
+  .waybill{--ink:#172943;--rule:#17294332;--accent:#973B20;background:#E4EBF1}
+  .waybill::before{background:#E4EBF1}
+  .waybill:hover::before{background:#dae5ee}
+  .waybill .mark{color:#E4EBF1}
+  .waybill h2{font-size:clamp(34px,4.35vw,64px);letter-spacing:-.05em}
+  .waybill .motif{border-block:1px solid var(--rule);padding:8px 0;color:var(--ink);font:10px/1.4 var(--mono)}
+  .waybill .motif p{margin:3px 0;display:flex;gap:6px;align-items:center;justify-content:space-between;white-space:nowrap}
+  .waybill .motif strong{color:var(--accent);font-variant-numeric:tabular-nums}
   .panel:hover::before{background-color:rgba(27,77,240,.045)}
   .vers:hover::before{background-color:rgba(255,118,87,.05)}
   .panel:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
@@ -136,13 +144,13 @@
     padding-top:12px;border-top:1px solid var(--rule);
     font-size:13px;color:var(--ink);
   }
-  .go{display:inline-flex;align-items:center;gap:9px;font-weight:500}
+  .go{display:inline-flex;align-items:center;gap:9px;font-weight:500;flex:none;white-space:nowrap}
   .go i{
     font-style:normal;font-size:15px;line-height:1;color:var(--accent);
     transition:transform .35s cubic-bezier(.2,.7,.2,1);
   }
   .panel:hover .go i,.panel:focus-visible .go i{transform:translate(3px,-3px)}
-  .path{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.45}
+  .path{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.45;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* motif — same box in both panels, different content, so the two worlds share a grid */
   .motif{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 44px);width:min(34%,264px);pointer-events:none}
@@ -156,6 +164,7 @@
     .lede{margin-top:14px;font-size:14.5px;line-height:1.75}
     h2{font-size:clamp(30px,7.6vw,40px)}
     .vers h2{font-size:clamp(36px,9vw,46px)}
+    .waybill h2{font-size:clamp(30px,7.6vw,40px)}
     .foot{margin-top:24px}
     .path{display:none}
     .id .muted{display:none}
@@ -250,6 +259,27 @@
     <div class="foot">
       <span class="go">打开作品 <i>↗</i></span>
       <span class="path">xixiyiyiyi.github.io/vers/</span>
+    </div>
+  </a>
+
+  <a class="panel waybill" href="/waybill-ledger/demo/" aria-label="打开作品三：Waybill Ledger，航运账单复核">
+    <div class="head">
+      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
+      <div class="index">03 / FRET</div>
+    </div>
+    <div class="body">
+      <p class="kicker">航运账单 · 费用复核</p>
+      <h2>Waybill Ledger</h2>
+      <p class="lede">对照邮件原文和账本旧值，逐笔复核费用和更正指令。</p>
+      <p class="facts"><span>Python · LangChain</span><span>26 个回归样例</span><span>2026</span></p>
+    </div>
+    <div class="motif" aria-hidden="true">
+      <p><span>DN-9007</span><span>USD</span></p>
+      <p><span>35.00</span><span>→</span><strong>40.00</strong></p>
+    </div>
+    <div class="foot">
+      <span class="go">打开作品 <i>↗</i></span>
+      <span class="path">/waybill-ledger/demo/</span>
     </div>
   </a>
 
