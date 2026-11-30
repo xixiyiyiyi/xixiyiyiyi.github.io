@@ -141,6 +141,15 @@ function sheetView(source, field, claim) {
 }
 
 function transcriptView(source, claim) {
+  const textLayer = source.blocks.filter((block) => block.origin === "pdf-text");
+  const derived = source.blocks.filter((block) => block.origin === "ocr-derived");
+  if (!claim && textLayer.length && derived.length) {
+    const section = (title, blocks) => `<section class="source-excerpt"><h5>${safe(title)}${blocks.length > 6 ? " · 节选" : ""}</h5>
+      <div class="paper-body">${blocks.slice(0,6).map((block, i) => blockLine(block, null, i+1)).join("")}</div></section>`;
+    const original = current().id === "vendor" ? `<a class="original-pdf" href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf">查看 W3C 原始 PDF ↗</a>` : "";
+    return `<div class="paper-head"><p class="paper-kind">PDF / 识别对照</p><h4>${safe(fileName(source.name))}</h4></div>
+      ${section("PDF 正文", textLayer)}${section("识别接口返回的字段", derived)}${original}`;
+  }
   const picked = source.blocks.find((block) => block.id === claim?.block_id);
   const blocks = picked ? source.blocks.filter((block) => block.origin === picked.origin) : source.blocks;
   const origin = picked?.origin || (blocks.some((block) => block.origin === "pdf-text") ? "pdf-text" : blocks[0]?.origin);
@@ -217,7 +226,9 @@ function renderDecision() {
     const label = isPending ? "待确认值" : record.operation === "NO_CHANGE" ? "账面金额" : "提案金额";
     const ocrRepair = audit.ai_reasoning.some((note) => note.startsWith("OCR_DIGIT_REPAIR:"));
     const observedAmount = audit.evidence["line.amount"]?.raw_value;
-    if (ocrRepair && observedAmount) {
+    if (isPending && audit.reasons.includes("NO_VERIFIED_CHARGE_ROWS")) {
+      amount = '<p class="empty-result">暂缓入账</p>';
+    } else if (ocrRepair && observedAmount) {
       amount = figures(observedAmount, displayed, ["OCR 原读", "校验后"]);
     } else {
       amount = figures(null, displayed, ["", label]);
@@ -285,14 +296,21 @@ function updateRegister() {
   }).join("");
 }
 
-function chooseCase(id) {
+function chooseCase(id, updateAddress = true) {
   state.caseId = id;
   state.row = 0;
   state.field = null;
   showMainSource();
   $("#case-title").textContent = current().title;
-  $("#case-description").textContent = current().story;
-  $("#case-select").value = "";
+  $("#case-description").textContent = id === "vendor"
+    ? "2026 年 11 月 29 日，OCR 接口给 W3C 的占位文档填了收货方。下方用同样的正文和精简响应重放这次误报。"
+    : current().story;
+  $("#case-select").value = id;
+  if (updateAddress && (location.protocol === "https:" || location.protocol === "http:")) {
+    const url = new URL(location.href);
+    url.searchParams.set("case", id);
+    history.replaceState(null, "", url);
+  }
   document.querySelectorAll("#featured button").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.case === id));
   });
@@ -308,12 +326,11 @@ if (DATA) {
       link.href = `https://github.com/xixiyiyiyi/xixiyiyiyi.github.io/blob/main/waybill-ledger/${link.dataset.doc}`;
     }
   }
-  $("#metric-suite").textContent = `${DATA.summary.cases_passed}/${DATA.summary.cases}`;
-  $("#metric-unsafe").textContent = `${DATA.summary.wrongful_auto_on_review_rows}/${DATA.summary.expected_review_rows_seen}`;
+  $("#metric-suite").textContent = `${DATA.summary.cases_passed}/${DATA.summary.cases} 个合成场景通过`;
   $("#featured").innerHTML = Object.entries(FEATURED).map(([id,label]) =>
     `<button data-case="${safe(id)}" aria-pressed="false">${safe(label)}</button>`
   ).join("");
-  $("#case-select").innerHTML = `<option value="" disabled>切换样例 · ${DATA.cases.length}</option><optgroup label="全部样例">${DATA.cases.map((scenario) =>
+  $("#case-select").innerHTML = `<optgroup label="全部 ${DATA.cases.length} 个样例">${DATA.cases.map((scenario) =>
     `<option value="${safe(scenario.id)}">${safe(scenario.title)}</option>`
   ).join("")}</optgroup>`;
 
@@ -376,7 +393,8 @@ if (DATA) {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  chooseCase(state.caseId);
+  const requested = new URLSearchParams(location.search).get("case");
+  chooseCase(DATA.cases.some((item) => item.id === requested) ? requested : state.caseId, false);
 } else {
   $("#case-title").textContent = "缺少本地回放数据";
   $("#case-description").textContent = "按运行说明重新生成 demo/data.js。";

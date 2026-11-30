@@ -27,15 +27,10 @@
       <h1 id="title">航运账单复核</h1>
       <p class="deck">合成业务样例 <span aria-hidden="true">/</span> North Quay Logistics</p>
     </div>
-    <div class="results" aria-label="合成回归评测">
-      <div class="result">
-        <strong id="metric-suite">—</strong><span>回归场景通过</span>
-      </div>
-      <div class="result">
-        <strong id="metric-unsafe">—</strong><span>预期复核行误放行</span>
-      </div>
-      <a href="../docs/harness.md" data-doc="docs/harness.md">合成回归 · 评测方法 <span aria-hidden="true">↗</span></a>
-    </div>
+    <a class="probe-link" href="?case=vendor#review">
+      <small>OCR 接口实测 · 2026.11.29</small>
+      <strong>一份测试 PDF 被识别成了货运单据 <span aria-hidden="true">→</span></strong>
+    </a>
   </section>
   <section id="review" aria-labelledby="case-title">
     <div class="scenario-bar">
@@ -77,7 +72,7 @@
   <footer>
     <span class="footer-brand">Waybill Ledger</span>
     <span>合成数据回放 · Python / LangChain</span>
-    <a href="../docs/harness.md" data-doc="docs/harness.md">证据校验与业务规则 <span aria-hidden="true">↗</span></a>
+    <a href="../docs/harness.md" data-doc="docs/harness.md"><span id="metric-suite">合成场景</span> · 规则回归与实测记录 <span aria-hidden="true">↗</span></a>
   </footer>
 </main>
 <dialog id="json-dialog" aria-labelledby="json-title">

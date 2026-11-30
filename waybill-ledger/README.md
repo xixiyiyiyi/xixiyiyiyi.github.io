@@ -6,6 +6,8 @@
 
 ![决策回放将邮件原文的 40.00 与右侧增量提案并排展示，下方为从转发附件中提取的两条新增费用](docs/review-desk.png)
 
+**接口实测。** W3C 的测试 PDF 整页只有 `Dummy PDF file`。OCR 接口返回成功，还填了单据类型和收货方。对照接口返回的字段和 PDF 正文，可以看到文件里连一项费用都没有。页面用原文和精简响应回放，命令行支持实际调用。[查看误报对照](https://xixiyiyiyi.github.io/waybill-ledger/demo/?case=vendor#review) · [W3C 原文件](https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf)
+
 ## DN-9007 操作费更正
 
 邮件写的是 `Please change the amount for H/D Fee to 40.00 USD.`。系统用单据编号与标准费用名称找到账本中的 35.00 美元，生成一条字段级变更。
