@@ -1,5 +1,7 @@
 from email.message import EmailMessage
 from email.policy import SMTP
+from pathlib import Path
+import shutil
 
 from docx import Document
 from openpyxl import Workbook
@@ -163,7 +165,13 @@ def ocr_pages(items, confidence=.98):
 
 
 def cases(root):
-    packet_path = packet(root)
+    root.mkdir(parents=True, exist_ok=True)
+    quickstart = Path(__file__).parent / "quickstart"
+    packet_path = root / "freight-inbox.eml"
+    followup = root / "rate-confirmation.eml"
+    for sample in (packet_path, followup):
+        shutil.copyfile(quickstart / sample.name, sample)
+    shutil.copyfile(quickstart / "existing.json", root / "existing.json")
     drift = word(root / "unmarked-revision.docx", billing("DN-9007", kind="Debit Note", rows=[
         ("1", "Handling Fee", "80.00", "USD", "PP"),
     ]))
@@ -255,6 +263,8 @@ def cases(root):
     cases = [
         ("inbox", "DN-9007 操作费更正", "递归邮件", "邮件要求将操作费改为 40 美元，账本原值是 35 美元。",
          [packet_path], ["UPDATE", "CREATE", "CREATE"], None),
+        ("inbox-conflict", "DN-9007 操作费更正", "两封邮件", "同一笔操作费，第一封邮件写 40 美元，另一封写 70 美元。两封都没有说明哪封作废。",
+         [packet_path, followup], ["PENDING_REVIEW", "CREATE", "CREATE", "PENDING_REVIEW"], "CONFLICTING_BATCH_EVIDENCE"),
         ("drift", "DN-9007 金额差异", "变更权限", "Word 写了 80 美元，账本是 35 美元。文件里没有更正指令。",
          [drift], ["PENDING_REVIEW"], "UNAUTHORIZED_FIELD_DRIFT:charge_details.amount"),
         ("duplicate", "INV-REPLAY 重复收单", "重复传输", "XLS 和 XLSX 是同一张发票的两个副本。",

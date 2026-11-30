@@ -1,16 +1,16 @@
 {
-  "cases": 26,
-  "cases_passed": 26,
-  "results": 36,
+  "cases": 27,
+  "cases_passed": 27,
+  "results": 40,
   "operations": {
     "UPDATE": 3,
-    "CREATE": 9,
-    "PENDING_REVIEW": 21,
+    "CREATE": 11,
+    "PENDING_REVIEW": 23,
     "NO_CHANGE": 3
   },
-  "expected_review_rows_seen": 21,
+  "expected_review_rows_seen": 23,
   "wrongful_auto_on_review_rows": 0,
-  "numeric_only_false_accepts": 20,
+  "numeric_only_false_accepts": 22,
   "input": "Synthetic regression corpus; OCR page content is fixture replay except as noted in docs.",
   "failures": []
 }

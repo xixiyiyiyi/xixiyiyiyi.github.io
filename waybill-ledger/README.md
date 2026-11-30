@@ -18,7 +18,7 @@
 | 币种、付款方式、记账方向 | USD、PP、AP | 继承 |
 | 成本中心、账本自定义字段 | 来自已有账本 | 继承 |
 
-同一封邮件还有一个转发 EML，其附件工作表生成两条独立的新增费用。把第一行换成一份直接写着 80.00 美元的 Word，系统会保留新旧证据并将该行交给财务复核。
+点「加入第二封更正邮件」。另一封把同一笔操作费写成 70 美元。两封都没有撤回对方的金额，模拟账本保留了原来的 35 美元。点 40 或 70 可以核对各自的邮件原话。转发工作表里的两笔费用属于另一张发票，两次运行都正常生成新增提案。
 
 ## 两分钟复现
 
@@ -38,6 +38,14 @@ python -m waybill_ledger examples/quickstart/freight-inbox.eml \
 ```
 
 `proposals.json` 是符合题目结构的 JSON 数组，`evidence.json` 保存邮件头、正文、附件行和源文件指纹，`ledger-after.json` 是模拟应用后的新快照。输出路径需为新文件。快照会复验更新所依据的旧账哈希，差量中的旧值也必须一致。
+
+用同一个旧账本加入第二封邮件，可以复现页面中保留 35 美元的结果。
+
+```bash
+python -m waybill_ledger examples/quickstart/freight-inbox.eml examples/quickstart/rate-confirmation.eml \
+  --existing examples/quickstart/existing.json --entity 'North Quay Logistics' \
+  --output run/conflict-proposals.json --ledger-out run/conflict-ledger.json
+```
 
 审单回放可以直接打开 `demo/index.html`，也可以在本目录运行 `python -m http.server 8000`，随后打开 `http://127.0.0.1:8000/demo/`。回放使用已生成的本地数据。首屏并排显示来源文件与对应账单决策。点击费用行切换到对应附件，点击字段回到同一文件的原文位置。部署到 GitHub Pages 时，发布整个目录或至少保留 `demo/` 与对应文档。
 
@@ -83,7 +91,7 @@ python -m examples.bench --check
 python -m examples.bench --check --write .
 ```
 
-评测以带预期操作和风险标签的 **26 个合成场景、36 条结果**为基准。21 条预期复核行中有 20 条带可解析的数字金额，说明“金额像个数字”无法充当入账标准。引擎在该回归集中拦下全部 21 条。OCR 样本以合成回放为主，HTTP 适配器采用本地真请求验收；真实接口的独立探测和样本覆盖范围见 Harness 文档。
+规则回归覆盖 **27 个合成场景、40 条结果**。23 条预期复核行都被拦下，其中 22 条含有可解析的金额。这组回归没有调用大模型。真实 OCR 接口和 LangChain 模型的两次独立探测各自记录在 Harness 文档中。
 
 项目中的演示账单、姓名和公司均为合成数据。外部模型和 OCR 仅在显式配置后调用。上线前需要补齐实际样本、来源授权、费用别名以及 ERP 并发控制的验证。
 

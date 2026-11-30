@@ -241,6 +241,15 @@ function renderDecision() {
     lower = facts ? `<p class="decision-path"><span>财务属性</span>${safe(facts)}</p>` : "";
   }
   const notes = audit.ai_reasoning.filter((note) => /OCR_DIGIT_REPAIR|DUPLICATE_SUPPRESSED|CREDIT_LINKED|TOTAL_RECONCILED/.test(note));
+  if (state.caseId === "inbox-conflict" && audit.reasons.includes("CONFLICTING_BATCH_EVIDENCE")) {
+    subtitle = "操作费 / 两封更正邮件 / " + charge.currency;
+    amount = '<div class="competing">' + current().records.map((item, index) => {
+      if (item.audit_trail.matched_id !== audit.matched_id || !item.audit_trail.reasons.includes("CONFLICTING_BATCH_EVIDENCE")) return "";
+      const label = item.audit_trail.source === "rate-confirmation.eml" ? "第二封邮件" : "第一封邮件";
+      return `<button type="button" data-compare-row="${index}" aria-pressed="${index === state.row}">
+        <small>${label}</small><b>${safe(money(item.charge_details.amount,charge.currency))}</b></button>`;
+    }).join("") + '</div>';
+  }
   const sentence = notes.find((note) => /OCR_DIGIT_REPAIR|DUPLICATE_SUPPRESSED|CREDIT_LINKED/.test(note))
     || notes[0] || (audit.match_tier ? `匹配依据 · ${MATCH[audit.match_tier] || audit.match_tier}` : "");
   const detail = sentence.replace("OCR_DIGIT_REPAIR: ", "OCR 校验 · ")
@@ -296,11 +305,19 @@ function updateRegister() {
   }).join("");
 }
 
+function selectRecord(index) {
+  state.row = index;
+  state.field = null;
+  showMainSource();
+  document.querySelectorAll("[data-row]").forEach((row) => row.setAttribute("aria-pressed", String(Number(row.dataset.row) === index)));
+  renderDocument();
+  renderDecision();
+  renderFields();
+}
+
 function chooseCase(id, updateAddress = true) {
   state.caseId = id;
   state.row = 0;
-  state.field = null;
-  showMainSource();
   $("#case-title").textContent = current().title;
   $("#case-description").textContent = id === "vendor"
     ? "2026 年 11 月 29 日，OCR 接口给 W3C 的占位文档填了收货方。下方用同样的正文和精简响应重放这次误报。"
@@ -312,12 +329,19 @@ function chooseCase(id, updateAddress = true) {
     history.replaceState(null, "", url);
   }
   document.querySelectorAll("#featured button").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.case === id));
+    button.setAttribute("aria-pressed", String(button.dataset.case === (id === "inbox-conflict" ? "inbox" : id)));
   });
+  const snapshot = current().snapshot;
+  $("#mail-trial").hidden = !snapshot;
+  if (snapshot) {
+    const combined = id === "inbox-conflict";
+    $("#toggle-mail").textContent = combined ? "移除第二封更正邮件" : "加入第二封更正邮件";
+    $("#toggle-mail").dataset.combined = String(combined);
+    $("#trial-balance").innerHTML = `模拟账本 · 操作费 <strong>${safe(snapshot.currency)} ${safe(money(snapshot.after,snapshot.currency))}</strong>`;
+  }
   updateRegister();
-  renderDocument();
-  renderDecision();
-  renderFields();
+  const focusRow = id === "inbox-conflict" ? current().records.findIndex((row) => row.audit_trail.source === "rate-confirmation.eml") : 0;
+  selectRecord(Math.max(0,focusRow));
 }
 
 if (DATA) {
@@ -331,7 +355,7 @@ if (DATA) {
     `<button data-case="${safe(id)}" aria-pressed="false">${safe(label)}</button>`
   ).join("");
   $("#case-select").innerHTML = `<optgroup label="全部 ${DATA.cases.length} 个样例">${DATA.cases.map((scenario) =>
-    `<option value="${safe(scenario.id)}">${safe(scenario.title)}</option>`
+    `<option value="${safe(scenario.id)}">${safe(scenario.title)}${scenario.id === "inbox-conflict" ? "（两封邮件）" : ""}</option>`
   ).join("")}</optgroup>`;
 
   $("#featured").addEventListener("click", (event) => {
@@ -339,6 +363,7 @@ if (DATA) {
     if (button) chooseCase(button.dataset.case);
   });
   $("#case-select").addEventListener("change", (event) => chooseCase(event.target.value));
+  $("#toggle-mail").addEventListener("click", () => chooseCase(state.caseId === "inbox" ? "inbox-conflict" : "inbox"));
   $("#source-switcher").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-source]");
     if (!button) return;
@@ -349,18 +374,18 @@ if (DATA) {
   $("#proposal-list").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-row]");
     if (!button) return;
-    state.row = Number(button.dataset.row);
-    state.field = null;
-    showMainSource();
-    document.querySelectorAll("[data-row]").forEach((row) => row.setAttribute("aria-pressed", String(row === button)));
-    renderDocument();
-    renderDecision();
-    renderFields();
+    selectRecord(Number(button.dataset.row));
     if (window.matchMedia("(max-width: 620px)").matches) {
       $("#decision-view").scrollIntoView({block:"start",behavior:"auto"});
     }
   });
   $("#decision-view").addEventListener("click", (event) => {
+    const compared = event.target.closest("[data-compare-row]");
+    if (compared) {
+      selectRecord(Number(compared.dataset.compareRow));
+      document.querySelector(`[data-compare-row="${state.row}"]`)?.focus({preventScroll:true});
+      return;
+    }
     if (!event.target.closest("#locate-origin")) return;
     showMainSource();
     renderDocument();

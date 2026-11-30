@@ -18,7 +18,7 @@ from waybill_ledger.run import run
 def test_acceptance_matrix(tmp_path):
     result = evaluate(tmp_path)
     assert result["summary"]["failures"] == []
-    assert result["summary"]["cases"] == 26
+    assert result["summary"]["cases"] == 27
     assert result["summary"]["wrongful_auto_on_review_rows"] == 0
     schema = simplejson.loads((Path(__file__).parents[1] / "docs" / "proposals.schema.json").read_text())
     validator = Draft202012Validator(schema)
@@ -34,6 +34,14 @@ def test_acceptance_matrix(tmp_path):
     nested = result["cases"][0]["records"][1]
     assert nested["audit_trail"]["source"] == "freight-inbox.eml!forwarded.eml!terminal-charges.xlsx"
     assert nested["audit_trail"]["evidence"]["line.amount"]["location"] == "Sheet Freight detail / row 7"
+    base, combined = result["cases"][:2]
+    assert base["snapshot"] == {"before": 35, "after": 40, "currency": "USD"}
+    assert combined["snapshot"] == {"before": 35, "after": 35, "currency": "USD"}
+    assert combined["sources"][:3] == base["sources"]
+    assert combined["records"][1:3] == base["records"][1:3]
+    for record in (combined["records"][0], combined["records"][-1]):
+        assert "CONFLICTING_BATCH_EVIDENCE" in record["audit_trail"]["reasons"]
+        assert record["audit_trail"]["patch"] == []
 
 
 def test_materialized_patch_is_atomic_and_field_scoped(tmp_path):

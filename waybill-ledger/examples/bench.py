@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from waybill_ledger.ocr import decode_ocr
+from waybill_ledger.ledger import materialize
 from waybill_ledger.run import run
 from waybill_ledger.types import json_text
 
@@ -31,8 +32,16 @@ def evaluate(directory):
                     numeric_counterexample += 1
                 if record["operation"] in {"CREATE", "UPDATE"}:
                     wrongful_auto += 1
-        corpus.append({"id": case_id, "title": title, "tag": tag, "story": story, "expected": expected,
-                       "records": records, "sources": audit["sources"]})
+        case = {"id": case_id, "title": title, "tag": tag, "story": story, "expected": expected,
+                "records": records, "sources": audit["sources"]}
+        if case_id in {"inbox", "inbox-conflict"}:
+            before = existing()
+            after = materialize(before, records)
+            target = records[0]["audit_trail"]["matched_id"]
+            old, new = (next(item["charge_details"] for item in book if item["record_id"] == target)
+                        for book in (before, after))
+            case["snapshot"] = {"before": old["amount"], "after": new["amount"], "currency": new["currency"]}
+        corpus.append(case)
     summary = {
         "cases": len(suite), "cases_passed": len(suite) - len(failures), "results": rows_counted,
         "operations": dict(counter), "expected_review_rows_seen": expected_pending,

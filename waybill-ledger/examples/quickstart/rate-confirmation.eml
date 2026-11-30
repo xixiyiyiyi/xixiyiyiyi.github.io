@@ -1,0 +1,11 @@
+From: Operations <ops@example.test>
+To: Finance <finance@example.test>
+Date: Thu, 12 Nov 2026 09:18:00 +0000
+Subject: DN-9007 | Handling charge advice
+Message-ID: <rate-confirmation@example.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Reference No: DN-9007
+Please change the amount for H/D Fee to 70.00 USD.
