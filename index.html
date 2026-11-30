@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>董盛超 · 作品集 2027</title>
-<meta name="description" content="董盛超的作品集。法语短视频交付检查、法国区用户研究、航运费用复核。">
-<meta name="theme-color" content="#111A25">
+<title>董盛超｜作品集 2027</title>
+<meta name="description" content="董盛超的三个项目：法语短视频交付检查、法国区评论研究和航运账单复核。">
+<meta name="theme-color" content="#f4f1ea">
 <meta property="og:type" content="website">
-<meta property="og:title" content="董盛超 · 作品集 2027">
-<meta property="og:description" content="avant l’export：法语短视频交付检查。VERS：法国区用户研究。Waybill Ledger：航运账单复核。">
+<meta property="og:title" content="董盛超｜作品集 2027">
+<meta property="og:description" content="法语短视频交付检查、法国区评论研究和航运账单复核。">
 <meta property="og:url" content="https://xixiyiyiyi.github.io/">
 <meta property="og:image" content="https://xixiyiyiyi.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,273 +16,156 @@
 <meta property="og:site_name" content="董盛超 · 作品集">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://xixiyiyiyi.github.io/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131A22'/%3E%3Ctext x='16' y='21.5' font-family='-apple-system,Helvetica,Arial' font-size='12.5' font-weight='600' fill='%23EFE7D6' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
-<style>
-  :root{
-    --paper:#EFEDE7;
-    --paper-ink:#12171B;
-    --paper-rule:rgba(18,23,27,.16);
-    --blue:#1B4DF0;
-    --night:#111A25;
-    --night-ink:#EFE7D6;
-    --night-rule:rgba(239,231,214,.18);
-    --coral:#FF7657;
-    --sans:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC",serif;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-    --pad:clamp(20px,3.4vw,44px);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--night);
-    font-family:var(--sans);
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  main{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    min-height:100svh;
-    gap:1px;
-    background:rgba(0,0,0,.35);
-  }
-  .panel{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    min-height:100svh;
-    padding:var(--pad) var(--pad) calc(var(--pad) - 4px);
-    text-decoration:none;
-    overflow:hidden;
-    isolation:isolate;
-  }
-  .panel::before{
-    content:"";
-    position:absolute;inset:0;z-index:-1;
-    transition:background-color .45s ease;
-  }
-  .avant{--ink:var(--paper-ink);--rule:var(--paper-rule);--accent:var(--blue);background:var(--paper)}
-  .vers{--ink:var(--night-ink);--rule:var(--night-rule);--accent:var(--coral);background:var(--night)}
-  .avant::before{background:var(--paper)}
-  .vers::before{background:var(--night)}
-  .waybill{--ink:#172943;--rule:#17294332;--accent:#973B20;background:#E4EBF1}
-  .waybill::before{background:#E4EBF1}
-  .waybill:hover::before{background:#dae5ee}
-  .waybill .mark{color:#E4EBF1}
-  .waybill h2{font-size:clamp(34px,4.35vw,64px);letter-spacing:-.05em}
-  .waybill .motif{border-block:1px solid var(--rule);padding:8px 0;color:var(--ink);font:10px/1.4 var(--mono)}
-  .waybill .motif p{margin:3px 0;display:flex;gap:6px;align-items:center;justify-content:space-between;white-space:nowrap}
-  .waybill .motif strong{color:var(--accent);font-variant-numeric:tabular-nums}
-  .panel:hover::before{background-color:rgba(27,77,240,.045)}
-  .vers:hover::before{background-color:rgba(255,118,87,.05)}
-  .panel:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
-
-  .head{
-    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-    padding-bottom:12px;border-bottom:1px solid var(--rule);
-    color:var(--ink);
-  }
-  .id{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.02em}
-  .mark{
-    display:grid;place-items:center;width:26px;height:26px;
-    background:var(--ink);color:var(--panel-bg,#EFEDE7);
-    font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:3px;
-    flex:none;
-  }
-  .avant .mark{color:var(--paper);background:var(--paper-ink)}
-  .vers .mark{color:var(--night);background:var(--night-ink)}
-  .id span.muted{opacity:.62}
-  .index{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.66;white-space:nowrap}
-
-  .body{
-    flex:1 1 auto;
-    display:flex;flex-direction:column;justify-content:center;
-    padding:clamp(24px,5vh,56px) 0;
-  }
-  .kicker{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--accent);margin:0 0 18px;
-  }
-  h2{
-    margin:0;
-    font-size:clamp(38px,4.6vw,68px);
-    line-height:1;
-    font-weight:600;
-    letter-spacing:-.025em;
-    color:var(--ink);
-  }
-  .vers h2{
-    font-family:var(--serif);
-    font-weight:400;
-    letter-spacing:.06em;
-    font-size:clamp(46px,5.6vw,82px);
-  }
-  .lede{
-    margin:clamp(18px,2.4vh,26px) 0 0;
-    max-width:23em;
-    font-size:clamp(14.5px,1.08vw,16.5px);
-    line-height:1.85;
-    color:var(--ink);
-    opacity:.84;
-    font-weight:400;
-  }
-  .facts{
-    margin:clamp(20px,2.6vh,28px) 0 0;
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.06em;
-    color:var(--ink);
-    opacity:.55;
-  }
-  .facts span+span::before{content:" · ";opacity:.6}
-
-  .foot{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    margin-top:clamp(32px,7vh,64px);
-    padding-top:12px;border-top:1px solid var(--rule);
-    font-size:13px;color:var(--ink);
-  }
-  .go{display:inline-flex;align-items:center;gap:9px;font-weight:500;flex:none;white-space:nowrap}
-  .go i{
-    font-style:normal;font-size:15px;line-height:1;color:var(--accent);
-    transition:transform .35s cubic-bezier(.2,.7,.2,1);
-  }
-  .panel:hover .go i,.panel:focus-visible .go i{transform:translate(3px,-3px)}
-  .path{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.45;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-  /* motif — same box in both panels, different content, so the two worlds share a grid */
-  .motif{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 44px);width:min(34%,264px);pointer-events:none}
-  @media (max-width:1100px){.motif{display:none}}
-  .motif svg{display:block;width:100%;height:auto;overflow:visible}
-
-  @media (max-width:820px){
-    main{grid-template-columns:minmax(0,1fr)}
-    .panel{min-height:62svh;padding:calc(var(--pad) - 4px) var(--pad)}
-    .body{margin-top:22px}
-    .lede{margin-top:14px;font-size:14.5px;line-height:1.75}
-    h2{font-size:clamp(30px,7.6vw,40px)}
-    .vers h2{font-size:clamp(36px,9vw,46px)}
-    .waybill h2{font-size:clamp(30px,7.6vw,40px)}
-    .foot{margin-top:24px}
-    .path{display:none}
-    .id .muted{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important}
-  }
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314191d'/%3E%3Cpath d='M8 7h8v18H8z' fill='%23f4f1ea'/%3E%3Cpath d='M17 11h8v14h-8z' fill='%23b44d34'/%3E%3C/svg%3E">
+<link rel="preload" href="/gallery/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main">跳到正文</a>
 
-  <a class="panel avant" href="/avant-export/" aria-label="打开作品一：avant l’export，法语短视频交付前检查">
-    <div class="head">
-      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
-      <div class="index">01 / OUTIL</div>
-    </div>
-
-    <div class="body">
-      <p class="kicker">法语短视频 · 交付检查</p>
-      <h2>avant l’export</h2>
-      <p class="lede">画幅、响度、字幕安全区逐项过一遍，修完阻塞项，生成一张能直接转交客户的法语回执。</p>
-      <p class="facts"><span>300 条法国区评论</span><span>4 款同类产品对照</span><span>2026</span></p>
-    </div>
-
-    <div class="motif" aria-hidden="true">
-      <svg viewBox="0 0 264 132" fill="none">
-        <g stroke="#12171B" stroke-opacity=".22">
-          <line x1="0" y1="0.5" x2="264" y2="0.5"/>
-          <line x1="0" y1="32.5" x2="264" y2="32.5"/>
-          <line x1="0" y1="64.5" x2="264" y2="64.5"/>
-          <line x1="0" y1="96.5" x2="264" y2="96.5"/>
-          <line x1="0" y1="131.5" x2="264" y2="131.5"/>
-        </g>
-        <g font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing=".08em" fill="#12171B" fill-opacity=".5">
-          <text x="0" y="12">FORMAT</text><text x="74" y="12" fill-opacity=".75">1920 × 1080</text>
-          <text x="0" y="44">SOUS-TITRES</text><text x="74" y="44" fill-opacity=".75">safe area</text>
-          <text x="0" y="76">CADENCE</text><text x="74" y="76" fill-opacity=".75">25 fps</text>
-          <text x="0" y="108">AUDIO</text><text x="74" y="108" fill-opacity=".75">−14 LUFS</text>
-        </g>
-        <g fill="#12171B" fill-opacity=".72">
-          <rect x="252" y="6" width="12" height="12" rx="1.5"/>
-          <rect x="252" y="38" width="12" height="12" rx="1.5"/>
-          <rect x="252" y="70" width="12" height="12" rx="1.5"/>
-          <rect x="252" y="102" width="12" height="12" rx="1.5" fill-opacity=".2"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="foot">
-      <span class="go">打开作品 <i>↗</i></span>
-      <span class="path">xixiyiyiyi.github.io/avant-export/</span>
-    </div>
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="董盛超，回到顶部">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>
+    <span>董盛超<small>PORTFOLIO / 2027</small></span>
   </a>
+  <nav class="site-nav" aria-label="作品导航">
+    <a href="#avant"><span>01</span>内容</a>
+    <a href="#vers"><span>02</span>研究</a>
+    <a href="#ledger"><span>03</span>账务</a>
+  </nav>
+  <a class="mail-link" href="mailto:228553640@qq.com">Email <span aria-hidden="true">↗</span></a>
+</header>
 
-  <a class="panel vers" href="/vers/" aria-label="打开作品二：VERS，法语市场信号场">
-    <div class="head">
-      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
-      <div class="index">02 / TERRAIN</div>
-    </div>
+<main id="main">
+  <div class="collection-meta" id="top">
+    <h1 class="sr-only">董盛超的作品集 2027</h1>
+    <span>SELECTED WORK / 2026—2027</span>
+    <span>法语本科 / 法学双学位</span>
+  </div>
 
-    <div class="body">
-      <p class="kicker">法语市场 · 信号场</p>
-      <h2>VERS</h2>
-      <p class="lede">300 条法语评论铺在一个能拖动的场里，挑三个信号连起来，得到一条可以被推翻的投放实验。</p>
-      <p class="facts"><span>300 条样本</span><span>16 条原声</span><span>2026</span></p>
-    </div>
-
-    <div class="motif" aria-hidden="true">
-      <svg viewBox="0 0 264 132" fill="none">
-        <g stroke="#EFE7D6" stroke-opacity=".22">
-          <path d="M18 96 L74 44 L128 74 L176 34 L240 88"/>
-          <circle cx="18" cy="96" r="15"/>
-          <circle cx="18" cy="96" r="24" stroke-opacity=".12"/>
-        </g>
-        <g fill="#EFE7D6" fill-opacity=".62">
-          <circle cx="74" cy="44" r="3.4"/>
-          <circle cx="128" cy="74" r="3.4"/>
-          <circle cx="176" cy="34" r="3.4"/>
-        </g>
-        <circle cx="240" cy="88" r="3.4" fill="#FF7657"/>
-        <circle cx="18" cy="96" r="6" fill="#FF7657"/>
-        <circle cx="18" cy="96" r="11.5" stroke="#FF7657" stroke-opacity=".5"/>
-        <g fill="#EFE7D6" fill-opacity=".28">
-          <circle cx="46" cy="18" r="1.2"/><circle cx="98" cy="12" r="1.2"/>
-          <circle cx="152" cy="118" r="1.2"/><circle cx="204" cy="58" r="1.2"/>
-          <circle cx="248" cy="24" r="1.2"/><circle cx="64" cy="122" r="1.2"/>
-        </g>
-      </svg>
+  <section class="project project-avant" id="avant" aria-labelledby="avant-title">
+    <div class="project-top reveal">
+      <p class="project-index"><span>01</span>法语短视频 · 交付检查</p>
+      <div>
+        <h2 id="avant-title">avant l’export</h2>
+        <p class="project-subline">发给客户前，检查六项。</p>
+      </div>
     </div>
 
-    <div class="foot">
-      <span class="go">打开作品 <i>↗</i></span>
-      <span class="path">xixiyiyiyi.github.io/vers/</span>
+    <div class="avant-layout">
+      <figure class="browser-shot reveal">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>avant l’export</span></div>
+        <img src="/gallery/avant.webp" width="1504" height="1220" alt="avant l’export 的交付检查界面，左侧为竖屏视频，右侧为检查项与操作按钮">
+      </figure>
+      <div class="avant-copy reveal">
+        <p>我做了这个法语短视频交付检查器。它对照客户 brief 检查画幅、时长、帧率、字幕安全区和响度；有阻塞项时先修，修完后生成一张可以转交客户的法语回执。</p>
+        <dl class="fact-list">
+          <div><dt>300</dt><dd>条法国区近期评论</dd></div>
+          <div><dt>4</dt><dd>款产品同窗口对照</dd></div>
+          <div><dt>6</dt><dd>份真实 brief</dd></div>
+        </dl>
+        <p class="fine-print">页面里的项目与影像为虚构演示素材。原型不读取或上传视频文件。</p>
+        <a class="text-link" href="/avant-export/">打开原型 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-  </a>
+  </section>
 
-  <a class="panel waybill" href="/waybill-ledger/demo/" aria-label="打开作品三：Waybill Ledger，航运账单复核">
-    <div class="head">
-      <div class="id"><span class="mark">DS</span><span>董盛超</span><span class="muted">作品集 2027</span></div>
-      <div class="index">03 / FRET</div>
+  <section class="project project-vers" id="vers" aria-labelledby="vers-title">
+    <span class="orbit orbit-a" aria-hidden="true"></span>
+    <span class="orbit orbit-b" aria-hidden="true"></span>
+    <div class="project-top vers-top reveal">
+      <p class="project-index"><span>02</span>法国市场 · 用户研究</p>
+      <p class="source-line">APP STORE FRANCE · 2026.07.28—11.14</p>
     </div>
-    <div class="body">
-      <p class="kicker">航运账单 · 费用复核</p>
-      <h2>Waybill Ledger</h2>
-      <p class="lede">两封邮件要求把同一笔操作费改成不同金额。打开账本，核对这笔钱最后记了多少。</p>
-      <p class="facts"><span>Python · LangChain</span><span>合成业务原型</span><span>2026</span></p>
-    </div>
-    <div class="motif" aria-hidden="true">
-      <p><span>DN-9007</span><span>USD</span></p>
-      <p><span>35.00</span><span>→</span><strong>40.00</strong></p>
-    </div>
-    <div class="foot">
-      <span class="go">打开作品 <i>↗</i></span>
-      <span class="path">/waybill-ledger/demo/</span>
-    </div>
-  </a>
 
+    <div class="vers-layout">
+      <div class="vers-quote reveal">
+        <h2 id="vers-title">VERS<span aria-hidden="true">°</span></h2>
+        <blockquote>« Je suis dégoûtée. J’ai fait une mise à jour et maintenant, pour enregistrer une vidéo, il faut payer. »</blockquote>
+        <p class="translation">“更新之后，连保存视频也要付费。”一条差评从一个版本写起，落点是当天无法交付。</p>
+        <p class="review-meta">1 ★ · 2026.11.06 · CAPCUT FR · ID 14758878020</p>
+      </div>
+
+      <div class="vers-copy reveal">
+        <h3>300 条评论，先按问题读。</h3>
+        <p>我抓取 App Store 法国区 300 条近期评论，逐条标注付费、导出和稳定性问题，再选了 16 条原声放进页面。你可以按主题检索，也可以把三条信号连成一条实验路径。</p>
+        <div class="signal-bars" aria-label="三类问题在评论中的出现次数">
+          <div><span>付费 / 价格 / 订阅</span><i style="--width:100%"></i><b>124</b></div>
+          <div><span>导出 / 保存 / 画质</span><i style="--width:31%"></i><b>38</b></div>
+          <div><span>故障 / 卡顿 / 崩溃</span><i style="--width:27%"></i><b>34</b></div>
+        </div>
+        <p class="fine-print">关键词可以重叠，只用来定位材料，不能当成问题发生率。样本也不能外推到所有法国用户。</p>
+        <a class="text-link light" href="/vers/">进入信号场 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project project-ledger" id="ledger" aria-labelledby="ledger-title">
+    <div class="project-top reveal">
+      <p class="project-index"><span>03</span>航运账单 · 证据复核</p>
+      <div>
+        <h2 id="ledger-title">Waybill <em>Ledger</em></h2>
+        <p class="project-subline">同一笔费用，两封邮件写了两个金额。</p>
+      </div>
+    </div>
+
+    <div class="ledger-layout">
+      <div class="mail-stack reveal" aria-label="两封金额冲突的邮件与本批账本结果">
+        <article class="mail first">
+          <header><span>EML / 原始邮件</span><time>18:00</time></header>
+          <p>Reference No: DN-9007</p>
+          <p>Please change the amount for <mark>H/D Fee</mark> to 40.00 USD.</p>
+          <small>freight-inbox.eml · line 2</small>
+        </article>
+        <article class="mail second">
+          <header><span>EML / 第二封</span><time>18:18</time></header>
+          <p>Reference No: DN-9007</p>
+          <p>Please change the amount for H/D Fee to <mark>70.00 USD.</mark></p>
+          <small>rate-confirmation.eml · line 2</small>
+        </article>
+        <div class="ledger-result">
+          <span>DN—9007 / HANDLING CHARGE</span>
+          <strong><small>USD</small> 35.00</strong>
+          <p><i aria-hidden="true"></i>批内证据冲突，保留原账</p>
+          <footer><span>两笔终端费用</span><b>USD 120.00 + 25.00</b></footer>
+        </div>
+      </div>
+
+      <div class="ledger-copy reveal">
+        <p>第一封邮件要求把 DN-9007 的操作费改成 40 美元，第二封写 70 美元。系统把两次更正放回同一个旧账，保留冲突证据，把这一笔留在 35 美元交给财务。同批其他费用仍正常生成提案。</p>
+        <dl class="ledger-facts">
+          <div><dt>27 / 27</dt><dd>合成场景通过</dd></div>
+          <div><dt>0 / 23</dt><dd>预期复核行被自动写入</dd></div>
+          <div><dt>1</dt><dd>次真实 OCR 误报测试</dd></div>
+        </dl>
+        <p class="fine-print">27 个场景是规则与解析回归，没有调用大模型。真实 OCR 和模型调用分别记录在项目文档里，真实业务样本仍待补充。</p>
+        <a class="text-link" href="/waybill-ledger/demo/">打开复核台 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-head reveal">
+      <p class="eyebrow">PROFILE / CONTACT</p>
+      <h2 id="about-title">Sur moi</h2>
+    </div>
+    <div class="about-copy reveal">
+      <p>我在黑龙江大学读法语和法学，2027 年毕业。法语让我能直接读法国用户写了什么，法学让我在得出结论前先看证据。现在我在找 AI 产品与国际化方向的岗位。</p>
+      <p>这个页面记录三件作品的做法、数据和没有做完的部分。它们用到 HTML/CSS/JavaScript、Python 和数据文件。</p>
+      <div class="contact-links">
+        <a href="mailto:228553640@qq.com">228553640@qq.com <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/xixiyiyiyi" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="/avant-export/brief.pdf">一页项目说明 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site-foot">
+  <a href="#top">回到顶部 ↑</a>
+  <span>董盛超 · 2027</span>
+  <span>2026 年 11 月</span>
+</footer>
 </body>
 </html>
